@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- 1. Orden creada -->
+        <record id="mail_tmpl_fsm_order_created" model="mail.template">
+            <field name="name">FSM: Orden creada</field>
+            <field name="model_id" ref="model_fsm_order"/>
+            <field name="subject">FSM - Orden ${object.name} creada</field>
+            <field name="email_to">${object.partner_id.email or ''}</field>
+            <field name="body_html"><![CDATA[<p>Hola ${object.partner_id.name}, su orden ${object.name} ha sido creada.</p>]]></field>
+        </record>
+
+        <!-- 2. Técnico asignado -->
+        <record id="mail_tmpl_fsm_order_assigned" model="mail.template">
+            <field name="name">FSM: Técnico asignado</field>
+            <field name="model_id" ref="model_fsm_order"/>
+            <field name="subject">FSM - Técnico asignado a ${object.name}</field>
+            <field name="email_to">${object.partner_id.email or ''},${object.technician_id.user_id.email or ''}</field>
+            <field name="body_html"><![CDATA[<p>El técnico ${object.technician_id.name} ha sido asignado a su orden.</p>]]></field>
+        </record>
+
+        <!-- 3. Técnico en tránsito -->
+        <record id="mail_tmpl_fsm_order_in_transit" model="mail.template">
+            <field name="name">FSM: Técnico en tránsito</field>
+            <field name="model_id" ref="model_fsm_order"/>
+            <field name="subject">FSM - Técnico en camino para ${object.name}</field>
+            <field name="email_to">${object.partner_id.email or ''}</field>
+            <field name="body_html"><![CDATA[<p>El técnico está en camino a su ubicación.</p>]]></field>
+        </record>
+
+        <!-- 4. Solicitud de autorización -->
+        <record id="mail_tmpl_fsm_authorization_request" model="mail.template">
+            <field name="name">FSM: Solicitud de autorización</field>
+            <field name="model_id" ref="model_fsm_order"/>
+            <field name="subject">FSM - Autorización requerida para ${object.name}</field>
+            <field name="email_to">${object.partner_id.email or ''}</field>
+            <field name="body_html"><![CDATA[
+                <p>Por favor autorice el presupuesto aquí: 
+                <a href="${object.get_portal_url()}">Enlace al Portal</a></p>
+            ]]></field>
+        </record>
+
+        <!-- 5. Solicitud de conformidad -->
+        <record id="mail_tmpl_fsm_conformity_request" model="mail.template">
+            <field name="name">FSM: Solicitud de conformidad</field>
+            <field name="model_id" ref="model_fsm_order"/>
+            <field name="subject">FSM - Firma de conformidad para ${object.name}</field>
+            <field name="email_to">${object.partner_id.email or ''}</field>
+            <field name="body_html"><![CDATA[<p>Servicio terminado. Firme aquí: <a href="${object.get_portal_url()}">Enlace al Portal</a></p>]]></field>
+        </record>
+
+        <!-- 6. Servicio completado -->
+        <record id="mail_tmpl_fsm_order_completed" model="mail.template">
+            <field name="name">FSM: Servicio completado</field>
+            <field name="model_id" ref="model_fsm_order"/>
+            <field name="subject">FSM - Orden ${object.name} finalizada</field>
+            <field name="email_to">${object.partner_id.email or ''}</field>
+            <field name="body_html"><![CDATA[<p>Gracias por su preferencia. El servicio ha finalizado.</p>]]></field>
+        </record>
+
+        <!-- 7. Alerta SLA vencido -->
+        <record id="mail_tmpl_fsm_sla_alert" model="mail.template">
+            <field name="name">FSM: Alerta SLA vencido</field>
+            <field name="model_id" ref="model_fsm_order"/>
+            <field name="subject">⚠️ SLA Vencido: ${object.name}</field>
+            <field name="email_to">${(object.technician_id.user_id.email or '')}</field>
+            <field name="body_html"><![CDATA[<p>La orden ${object.name} ha superado el tiempo límite.</p>]]></field>
+        </record>
+
+        <!-- 8. Modificación pendiente de aprobación -->
+        <record id="mail_tmpl_fsm_field_change_pending" model="mail.template">
+            <field name="name">FSM: Modificación pendiente</field>
+            <field name="model_id" ref="model_fsm_order"/>
+            <field name="subject">✏️ Modificación pendiente para ${object.name}</field>
+            <field name="email_to">${object.company_id.email or ''}</field>
+            <field name="body_html"><![CDATA[<p>Hay una solicitud de cambio de campo pendiente para la orden ${object.name}.</p>]]></field>
+        </record>
+
+        <!-- 9. Revisión administrativa (3+ visitas fallidas) -->
+        <record id="mail_tmpl_fsm_admin_review" model="mail.template">
+            <field name="name">FSM: Revisión administrativa</field>
+            <field name="model_id" ref="model_fsm_order"/>
+            <field name="subject">🔎 Revisión Administrativa: ${object.name}</field>
+            <field name="email_to">${object.company_id.email or ''}</field>
+            <field name="body_html"><![CDATA[<p>La orden ${object.name} requiere revisión gerencial por exceso de visitas fallidas.</p>]]></field>
+        </record>
+
+        <!-- 10. Confirmación de nueva solicitud desde QR -->
+        <record id="mail_tmpl_fsm_new_order_confirmation" model="mail.template">
+            <field name="name">FSM: Confirmación QR</field>
+            <field name="model_id" ref="model_fsm_order"/>
+            <field name="subject">FSM - Solicitud recibida desde QR</field>
+            <field name="email_to">${object.partner_id.email or ''}</field>
+            <field name="body_html"><![CDATA[<p>Hemos recibido su solicitud para el equipo ${object.equipment_id.name}.</p>]]></field>
+        </record>
+    </data>
+</odoo>

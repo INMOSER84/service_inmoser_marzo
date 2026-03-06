@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="website_custom_branding" inherit_id="website.layout">
+        <xpath expr="//header//ul[hasclass('navbar-nav')]" position="inside">
+            <li class="nav-item">
+                <a class="nav-link" href="/my/orders">Mis Servicios</a>
+            </li>
+        </xpath>
+    </template>
+</odoo>

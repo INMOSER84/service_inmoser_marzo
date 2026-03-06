@@ -1,0 +1,116 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_order_detail" name="Portal: Detalle de Orden">
+        <t t-call="portal.portal_layout">
+            <t t-set="order" t-value="order"/>
+            <div id="optional_placeholder"></div>
+            <div class="container bg-white pb-5">
+                <!-- Timeline de Estados -->
+                <div class="row mt-4 mb-5">
+                    <div class="col-12">
+                        <ul class="nav nav-pills nav-justified fsm_timeline">
+                            <t t-foreach="['draft', 'assigned', 'in_progress', 'done']" t-as="st">
+                                <li class="nav-item">
+                                    <div t-attf-class="nav-link #{'active bg-primary' if order.state == st else 'text-muted border'}">
+                                        <t t-esc="st.replace('_', ' ').capitalize()"/>
+                                    </div>
+                                </li>
+                            </t>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-lg-8">
+                        <div class="card">
+                            <div class="card-header bg-primary text-white">
+                                <h3 class="mb-0"><t t-esc="order.name"/></h3>
+                            </div>
+                            <div class="card-body">
+                                <h5>Falla Reportada</h5>
+                                <p class="lead"><t t-esc="order.reported_fault"/></p>
+                                <hr/>
+                                <t t-if="order.diagnosis">
+                                    <h5>Diagnóstico Técnico</h5>
+                                    <p><t t-esc="order.diagnosis"/></p>
+                                </t>
+                                <t t-if="order.solution">
+                                    <h5>Solución Aplicada</h5>
+                                    <p><t t-esc="order.solution"/></p>
+                                </t>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Acciones de Firma -->
+                    <div class="col-lg-4">
+                        <t t-if="order.state == 'waiting_auth'">
+                            <div class="card border-warning o_portal_signature_form">
+                                <div class="card-header bg-warning text-dark">
+                                    <strong>Autorización Requerida</strong>
+                                </div>
+                                <div class="card-body text-center">
+                                    <p>Por favor firme para autorizar el presupuesto:</p>
+                                    <canvas id="signature" width="300" height="150" class="border bg-light" style="touch-action: none;"></canvas>
+                                    <form action="/my/order/sign" method="post">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <input type="hidden" name="order_id" t-att-value="order.id"/>
+                                        <input type="hidden" name="token" t-att-value="order.access_token"/>
+                                        <input type="hidden" name="signature" id="signature-data"/>
+                                        <input type="text" name="signer_name" class="form-control mt-2" placeholder="Nombre completo" required="1"/>
+                                        <button type="submit" class="btn btn-primary btn-block mt-2">Firmar y Autorizar</button>
+                                    </form>
+                                    <button class="btn btn-sm btn-link clear-signature">Limpiar</button>
+                                </div>
+                            </div>
+                        </t>
+                        
+                        <t t-if="order.state == 'waiting_conformity'">
+                            <div class="card border-success o_portal_signature_form">
+                                <div class="card-header bg-success text-white">
+                                    <strong>Firma de Conformidad</strong>
+                                </div>
+                                <div class="card-body text-center">
+                                    <p>Firme aquí para confirmar que el trabajo fue satisfactorio:</p>
+                                    <canvas id="signature" width="300" height="150" class="border bg-light" style="touch-action: none;"></canvas>
+                                    <form action="/my/order/conformity" method="post">
+                                        <input type="hidden" name="csrf_token" t-att-value="request.csrf_token()"/>
+                                        <input type="hidden" name="order_id" t-att-value="order.id"/>
+                                        <input type="hidden" name="token" t-att-value="order.access_token"/>
+                                        <input type="hidden" name="signature" id="signature-data"/>
+                                        <input type="text" name="signer_name" class="form-control mt-2" placeholder="Nombre de quien recibe" required="1"/>
+                                        <button type="submit" class="btn btn-success btn-block mt-2">Finalizar y Cerrar</button>
+                                    </form>
+                                    <button class="btn btn-sm btn-link clear-signature">Limpiar</button>
+                                </div>
+                            </div>
+                        </t>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_token_error" name="Portal: Error de Acceso">
+        <t t-call="website.layout">
+            <div class="container mt-5">
+                <div class="alert alert-danger text-center">
+                    <h3>Acceso Denegado</h3>
+                    <p t-esc="error"/>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="portal_sign_success" name="Portal: Autorizado Correctamente">
+        <t t-call="website.layout">
+            <div class="container mt-5">
+                <div class="alert alert-success text-center">
+                    <h3>¡Gracias!</h3>
+                    <p>La orden <t t-esc="order.name"/> ha sido autorizada correctamente.</p>
+                    <a href="/" class="btn btn-primary">Volver al Inicio</a>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

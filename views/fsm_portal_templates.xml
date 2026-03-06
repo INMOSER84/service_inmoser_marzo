@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="portal_fsm_order_page" name="Detalle de Orden FSM Portal">
+        <t t-call="portal.portal_layout">
+            <div id="optional_placeholder"></div>
+            <div class="container mt-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-primary text-white d-flex justify-content-between">
+                        <h4 class="mb-0">Orden de Servicio: <t t-esc="order.name"/></h4>
+                        <span class="badge badge-pill badge-light"><t t-esc="order.state"/></span>
+                    </div>
+                    <div class="card-body">
+                        <p><strong>Falla Reportada:</strong> <t t-esc="order.reported_fault"/></p>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+
+    <template id="equipment_public_landing_page" name="Landing Pública Equipo FSM">
+        <t t-call="website.layout">
+            <div class="container mt-5 text-center">
+                <h1 class="display-4 text-primary">Información del Equipo</h1>
+                <h3 class="text-muted"><t t-esc="equipment.name"/></h3>
+                <div class="mt-4 p-4 border rounded bg-light shadow-sm">
+                    <p><strong>Serie:</strong> <t t-esc="equipment.serial_number"/></p>
+                    <p><strong>Garantía:</strong> <t t-esc="'Activa' if equipment.warranty_active else 'Vencida'"/></p>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

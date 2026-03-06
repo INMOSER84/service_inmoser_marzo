@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        FSM: Extensión de la ficha de usuario.
+        Muestra un botón inteligente hacia el técnico FSM asociado (si existe).
+        Los campos is_technician/technician_code están en fsm.technician, NO en res.users.
+    -->
+    <record id="view_users_form_inherit_fsm" model="ir.ui.view">
+        <field name="name">res.users.form.inherit.fsm</field>
+        <field name="model">res.users</field>
+        <field name="inherit_id" ref="base.view_users_form"/>
+        <field name="arch" type="xml">
+            <!-- Botón inteligente hacia el registro de técnico FSM -->
+            <xpath expr="//div[hasclass('oe_button_box')]" position="inside">
+                <button type="object"
+                        name="action_view_fsm_technician"
+                        class="oe_stat_button"
+                        icon="fa-wrench"
+                        invisible="not technician_count">
+                    <field string="Técnico FSM" name="technician_count" widget="statinfo"/>
+                </button>
+            </xpath>
+        </field>
+    </record>
+</odoo>

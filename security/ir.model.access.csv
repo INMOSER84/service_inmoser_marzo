@@ -1,0 +1,36 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_fsm_order_tech,fsm.order technician,model_fsm_order,group_fsm_technician,1,1,0,0
+access_fsm_order_cc,fsm.order callcenter,model_fsm_order,group_fsm_callcenter,1,1,1,0
+access_fsm_order_sup,fsm.order supervisor,model_fsm_order,group_fsm_supervisor,1,1,1,0
+access_fsm_order_acct,fsm.order accounting,model_fsm_order,group_fsm_accounting,1,0,0,0
+access_fsm_order_admin,fsm.order admin,model_fsm_order,group_fsm_admin,1,1,1,1
+access_fsm_order_audit_sup,fsm.order.audit supervisor,model_fsm_order_audit,group_fsm_supervisor,1,0,0,0
+access_fsm_order_audit_admin,fsm.order.audit admin,model_fsm_order_audit,group_fsm_admin,1,0,0,0
+access_fsm_order_field_change_sup,fsm.order.field.change supervisor,model_fsm_order_field_change,group_fsm_supervisor,1,1,1,0
+access_fsm_order_field_change_admin,fsm.order.field.change admin,model_fsm_order_field_change,group_fsm_admin,1,1,1,0
+access_fsm_order_tracking_sup,fsm.order.tracking supervisor,model_fsm_order_tracking,group_fsm_supervisor,1,0,0,0
+access_fsm_order_tracking_admin,fsm.order.tracking admin,model_fsm_order_tracking,group_fsm_admin,1,0,0,0
+access_fsm_order_evidence_tech,fsm.order.evidence technician,model_fsm_order_evidence,group_fsm_technician,1,1,1,0
+access_fsm_order_evidence_sup,fsm.order.evidence supervisor,model_fsm_order_evidence,group_fsm_supervisor,1,1,1,0
+access_fsm_order_evidence_admin,fsm.order.evidence admin,model_fsm_order_evidence,group_fsm_admin,1,1,1,1
+access_fsm_equipment_tech,fsm.equipment technician,model_fsm_equipment,group_fsm_technician,1,0,0,0
+access_fsm_equipment_cc,fsm.equipment callcenter,model_fsm_equipment,group_fsm_callcenter,1,1,1,0
+access_fsm_equipment_sup,fsm.equipment supervisor,model_fsm_equipment,group_fsm_supervisor,1,1,1,0
+access_fsm_equipment_admin,fsm.equipment admin,model_fsm_equipment,group_fsm_admin,1,1,1,1
+access_fsm_equipment_category_admin,fsm.equipment.category admin,model_fsm_equipment_category,group_fsm_admin,1,1,1,1
+access_fsm_equipment_brand_admin,fsm.equipment.brand admin,model_fsm_equipment_brand,group_fsm_admin,1,1,1,1
+access_fsm_contract_sup,fsm.contract supervisor,model_fsm_contract,group_fsm_supervisor,1,1,1,0
+access_fsm_contract_admin,fsm.contract admin,model_fsm_contract,group_fsm_admin,1,1,1,1
+access_fsm_team_sup,fsm.team supervisor,model_fsm_team,group_fsm_supervisor,1,1,1,0
+access_fsm_team_admin,fsm.team admin,model_fsm_team,group_fsm_admin,1,1,1,1
+access_fsm_technician_sup,fsm.technician supervisor,model_fsm_technician,group_fsm_supervisor,1,1,1,0
+access_fsm_technician_admin,fsm.technician admin,model_fsm_technician,group_fsm_admin,1,1,1,1
+access_fsm_inventory_mobile_tech,fsm.inventory.mobile technician,model_fsm_inventory_mobile,group_fsm_technician,1,1,0,0
+access_fsm_inventory_mobile_sup,fsm.inventory.mobile supervisor,model_fsm_inventory_mobile,group_fsm_supervisor,1,1,1,0
+access_fsm_geofence_sup,fsm.geofence supervisor,model_fsm_geofence,group_fsm_supervisor,1,1,1,0
+access_fsm_geofence_admin,fsm.geofence admin,model_fsm_geofence,group_fsm_admin,1,1,1,1
+access_fsm_rate_limit_admin,fsm.rate.limit admin,model_fsm_rate_limit,group_fsm_admin,1,1,1,1
+access_fsm_whatsapp_service_admin,fsm.whatsapp.service admin,model_fsm_whatsapp_service,group_fsm_admin,1,1,1,1
+access_fsm_cancel_wizard,fsm.cancel.wizard,model_fsm_cancel_wizard,base.group_user,1,1,1,1
+access_fsm_field_change_wizard,fsm.field.change.wizard,model_fsm_field_change_wizard,base.group_user,1,1,1,1
+access_fsm_reschedule_wizard,fsm.reschedule.wizard,model_fsm_reschedule_wizard,base.group_user,1,1,1,1

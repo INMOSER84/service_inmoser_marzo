@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="technical_service_management_ultimate.FSMDashboardMain" owl="1">
+        <div class="o_fsm_dashboard container-fluid py-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h1 class="h3 font-weight-bold text-dark">Centro de Control de Misión FSM</h1>
+                <div class="btn-group">
+                    <button class="btn btn-primary shadow-sm">Refrescar Datos</button>
+                    <button class="btn btn-secondary shadow-sm">Exportar Reporte</button>
+                </div>
+            </div>
+
+            <!-- KPI Cards Row -->
+            <div class="row">
+                <div class="col-md-3 mb-4">
+                    <div class="card border-0 shadow-sm bg-primary text-white p-3 rounded-lg">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="text-uppercase small font-weight-bold opacity-75">Servicios Activos</h6>
+                                <h2 class="display-5 font-weight-bold">24</h2>
+                            </div>
+                            <i class="fa fa-wrench fa-3x opacity-25"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card border-0 shadow-sm bg-danger text-white p-3 rounded-lg">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="text-uppercase small font-weight-bold opacity-75">Alertas SLA</h6>
+                                <h2 class="display-5 font-weight-bold">3</h2>
+                            </div>
+                            <i class="fa fa-clock-o fa-3x opacity-25"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card border-0 shadow-sm bg-success text-white p-3 rounded-lg">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="text-uppercase small font-weight-bold opacity-75">Completados Hoy</h6>
+                                <h2 class="display-5 font-weight-bold">12</h2>
+                            </div>
+                            <i class="fa fa-check-circle fa-3x opacity-25"></i>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <div class="card border-0 shadow-sm bg-info text-white p-3 rounded-lg">
+                        <div class="d-flex justify-content-between">
+                            <div>
+                                <h6 class="text-uppercase small font-weight-bold opacity-75">Técnicos en Ruta</h6>
+                                <h2 class="display-5 font-weight-bold">8</h2>
+                            </div>
+                            <i class="fa fa-truck fa-3x opacity-25"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Main Content Area -->
+            <div class="row mt-4">
+                <div class="col-lg-8 mb-4">
+                    <div class="card border-0 shadow-sm p-4 rounded-lg bg-white h-100">
+                        <h5 class="font-weight-bold border-bottom pb-2">Distribución de Carga de Trabajo</h5>
+                        <div class="d-flex align-items-center justify-content-center" style="height: 300px;">
+                            <span class="text-muted">Visualización de Gráficos OWL en Tiempo Real...</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4 mb-4">
+                    <div class="card border-0 shadow-sm p-4 rounded-lg bg-white h-100">
+                        <h5 class="font-weight-bold border-bottom pb-2">Feed de Actividad Reciente</h5>
+                        <ul class="list-unstyled mt-3">
+                            <li class="mb-3 border-left border-primary pl-3">
+                                <div class="small font-weight-bold">TOS/2026/00045</div>
+                                <div class="x-small text-muted">Llegada registrada en Geocerca Cliente.</div>
+                            </li>
+                            <li class="mb-3 border-left border-success pl-3">
+                                <div class="small font-weight-bold">TOS/2026/00042</div>
+                                <div class="x-small text-muted">Firma de conformidad capturada.</div>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

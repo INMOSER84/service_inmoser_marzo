@@ -1,0 +1,20 @@
+# Archivos de desarrollo y temporales
+*.pyc
+*.pyo
+*.bak
+*.swp
+*~
+*.log
+
+# Archivos específicos que no deben ir al repo
+codigo_completo_odoo.txt
+codigo_total.sh
+audit_modules.tar.gz
+
+# Python
+__pycache__/
+*.py[cod]
+.env
+.venv
+env/
+venv/

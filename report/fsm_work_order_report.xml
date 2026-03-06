@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_fsm_work_order" model="ir.actions.report">
+        <field name="name">Orden de Trabajo</field>
+        <field name="model">fsm.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">technical_service_management_ultimate.fsm_work_order_template</field>
+        <field name="report_file">technical_service_management_ultimate.fsm_work_order_template</field>
+        <field name="binding_model_id" ref="model_fsm_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="fsm_work_order_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <div class="row">
+                            <div class="col-8">
+                                <h2 class="text-primary">ORDEN DE TRABAJO</h2>
+                                <h3><t t-esc="o.name"/></h3>
+                            </div>
+                            <div class="col-4 text-right">
+                                <span class="badge badge-pill badge-primary"><t t-esc="o.state"/></span>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <h4>Cliente</h4>
+                                <address t-field="o.partner_id" t-options='{"widget": "contact", "fields": ["address", "name", "phone", "email"], "no_marker": True}'/>
+                            </div>
+                            <div class="col-6">
+                                <h4>Equipo</h4>
+                                <p>
+                                    <strong><t t-esc="o.equipment_id.name"/></strong><br/>
+                                    ID: <t t-esc="o.equipment_id.internal_id"/><br/>
+                                    S/N: <t t-esc="o.equipment_id.serial_number"/>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <h4>Detalles</h4>
+                            <p><strong>Técnico:</strong> <t t-esc="o.technician_id.name"/></p>
+                            <p><strong>Falla Reportada:</strong> <t t-esc="o.reported_fault"/></p>
+                            <p><strong>Diagnóstico:</strong> <t t-esc="o.diagnosis"/></p>
+                        </div>
+                        <t t-if="o.failed_visit_count > 0">
+                            <div class="alert alert-warning">
+                                <strong>Visitas Fallidas:</strong> <t t-esc="o.failed_visit_count"/>
+                            </div>
+                        </t>
+                        <div class="text-center mt-4">
+                            <t t-if="o.equipment_id.qr_code">
+                                <img t-att-src="'data:image/png;base64,' + o.equipment_id.qr_code.decode()" style="width:100px; height:100px;"/>
+                                <p>QR Equipo</p>
+                            </t>
+                        </div>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

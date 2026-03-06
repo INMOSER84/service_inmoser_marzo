@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fsm_geofence_list" model="ir.ui.view">
+        <field name="name">fsm.geofence.list</field>
+        <field name="model">fsm.geofence</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="fence_type"/>
+                <field name="partner_id"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_fsm_geofence_form" model="ir.ui.view">
+        <field name="name">fsm.geofence.form</field>
+        <field name="model">fsm.geofence</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <field name="fence_type"/>
+                        <field name="center_lat" invisible="fence_type != 'circle'"/>
+                        <field name="center_lng" invisible="fence_type != 'circle'"/>
+                        <field name="radius_meters" invisible="fence_type != 'circle'"/>
+                        <field name="ne_lat" invisible="fence_type != 'rectangle'"/>
+                        <field name="ne_lng" invisible="fence_type != 'rectangle'"/>
+                        <field name="sw_lat" invisible="fence_type != 'rectangle'"/>
+                        <field name="sw_lng" invisible="fence_type != 'rectangle'"/>
+                        <field name="coordinates_json" invisible="fence_type != 'polygon'" widget="ace"/>
+                        <field name="tolerance_meters"/>
+                        <field name="trigger_event"/>
+                        <field name="action_type"/>
+                        <field name="auto_transition_to" invisible="action_type != 'auto_transition'"/>
+                        <field name="notification_user_ids" widget="many2many_tags" invisible="action_type != 'notify_supervisor'"/>
+                        <field name="partner_id"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fsm_geofence" model="ir.actions.act_window">
+        <field name="name">Geocercas</field>
+        <field name="res_model">fsm.geofence</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_fsm_geofence" parent="menu_fsm_root" action="action_fsm_geofence" sequence="60"/>
+</odoo>

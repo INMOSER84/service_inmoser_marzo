@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fsm_order_pending_list" model="ir.ui.view">
+        <field name="name">fsm.order.pending.list</field>
+        <field name="model">fsm.order</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="sla_breached == True">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="equipment_id"/>
+                <field name="service_type"/>
+                <field name="priority" widget="priority"/>
+                <field name="preferred_date"/>
+                <field name="service_slot"/>
+                <field name="sla_deadline"/>
+                <field name="sla_breached" invisible="1"/>
+                <button name="action_assign" string="Asignar" type="object"
+                        icon="fa-user-plus" class="btn-sm btn-primary"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="action_fsm_order_pending" model="ir.actions.act_window">
+        <field name="name">Pendientes de Asignación</field>
+        <field name="res_model">fsm.order</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state','=','pending_assignment')]</field>
+        <field name="view_id" ref="view_fsm_order_pending_list"/>
+        <field name="context">{'default_state': 'pending_assignment'}</field>
+    </record>
+
+    <menuitem id="menu_fsm_order_pending" parent="menu_fsm_root"
+              action="action_fsm_order_pending" sequence="11"
+              name="⏳ Pendientes de Asignación"
+              groups="technical_service_management_ultimate.group_fsm_supervisor,
+                      technical_service_management_ultimate.group_fsm_supervisor_cc"/>
+</odoo>

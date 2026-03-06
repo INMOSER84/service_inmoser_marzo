@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_fsm_cancel_wizard_form" model="ir.ui.view">
+        <field name="name">fsm.cancel.wizard.form</field>
+        <field name="model">fsm.cancel.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Cancelar Orden de Servicio">
+                <div class="alert alert-danger" role="alert">
+                    <strong>⚠️ Esta acción es irreversible.</strong>
+                    Las órdenes canceladas no pueden reactivarse.
+                </div>
+                <group>
+                    <field name="order_id" readonly="1"/>
+                    <field name="reason" placeholder="Describe el motivo de la cancelación..."
+                           required="1"/>
+                </group>
+                <footer>
+                    <button name="action_cancel_order" string="Confirmar Cancelación"
+                            type="object" class="btn-danger"/>
+                    <button string="Volver" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+</odoo>

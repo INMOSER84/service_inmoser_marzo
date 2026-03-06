@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_fsm_dashboard" model="ir.actions.client">
+        <field name="name">Dashboard FSM</field>
+        <field name="tag">fsm_dashboard_tag</field>
+    </record>
+
+    <menuitem id="menu_fsm_dashboard" parent="menu_fsm_root" action="action_fsm_dashboard" sequence="5"/>
+</odoo>

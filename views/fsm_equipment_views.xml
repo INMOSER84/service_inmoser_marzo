@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- LISTA -->
+    <record id="view_fsm_equipment_list" model="ir.ui.view">
+        <field name="name">fsm.equipment.list</field>
+        <field name="model">fsm.equipment</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="internal_id"/>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="category_id"/>
+                <field name="brand_id"/>
+                <field name="model"/>
+                <field name="serial_number"/>
+                <field name="warranty_active" widget="boolean_toggle"/>
+                <field name="order_count"/>
+                <field name="last_service_date"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- FORMULARIO -->
+    <record id="view_fsm_equipment_form" model="ir.ui.view">
+        <field name="name">fsm.equipment.form</field>
+        <field name="model">fsm.equipment</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="action_print_qr"
+                                class="oe_stat_button" icon="fa-qrcode"
+                                string="Imprimir QR"/>
+                        <button type="object" name="action_view_orders"
+                                class="oe_stat_button" icon="fa-wrench">
+                            <field name="order_count" widget="statinfo" string="Servicios"/>
+                        </button>
+                    </div>
+
+                    <field name="image" widget="image" class="oe_avatar"
+                           options="{'preview_image': 'image'}"/>
+
+                    <div class="oe_title">
+                        <h1><field name="name" placeholder="Nombre del equipo..."/></h1>
+                        <h3 class="text-muted"><field name="internal_id" readonly="1"/></h3>
+                    </div>
+
+                    <group>
+                        <group string="Identificación">
+                            <field name="partner_id"/>
+                            <field name="serial_number"/>
+                            <field name="category_id"/>
+                            <field name="brand_id"/>
+                            <field name="model"/>
+                        </group>
+                        <group string="Garantía">
+                            <field name="warranty_start"/>
+                            <field name="warranty_end"/>
+                            <field name="warranty_active" readonly="1"/>
+                            <field name="last_service_date" readonly="1"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <page string="Código QR" name="qr">
+                            <group>
+                                <field name="portal_url" readonly="1" widget="url"/>
+                                <field name="qr_code" widget="image"
+                                       options="{'size': [200,200]}" readonly="1"/>
+                            </group>
+                            <div class="text-muted small mt-2">
+                                <i class="fa fa-info-circle"/> El QR apunta a la página pública del equipo.
+                                El cliente puede escanear este código para solicitar servicio.
+                            </div>
+                            <button name="action_revoke_token" type="object"
+                                    string="🔄 Regenerar Token / QR"
+                                    class="btn-warning mt-2"
+                                    groups="technical_service_management_ultimate.group_fsm_admin"/>
+                        </page>
+                        <page string="Ubicación y Notas" name="notes">
+                            <group>
+                                <field name="location_notes"
+                                       placeholder="¿Dónde está físicamente el equipo? (ej. Cocina, segundo piso)"/>
+                                <field name="notes" placeholder="Observaciones técnicas generales..."/>
+                            </group>
+                        </page>
+                        <page string="Historial de Servicios" name="history">
+                            <field name="order_ids" readonly="1">
+                                <list>
+                                    <field name="name"/>
+                                    <field name="state" widget="badge"/>
+                                    <field name="scheduled_date"/>
+                                    <field name="technician_id"/>
+                                    <field name="amount_total"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+
+    <!-- BÚSQUEDA -->
+    <record id="view_fsm_equipment_search" model="ir.ui.view">
+        <field name="name">fsm.equipment.search</field>
+        <field name="model">fsm.equipment</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="serial_number"/>
+                <field name="internal_id"/>
+                <filter name="warranty_active" string="Garantía Vigente"
+                        domain="[('warranty_active','=',True)]"/>
+                <filter name="no_warranty" string="Garantía Vencida"
+                        domain="[('warranty_active','=',False),('warranty_end','!=',False)]"/>
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_partner" string="Cliente" context="{'group_by':'partner_id'}"/>
+                    <filter name="group_category" string="Categoría" context="{'group_by':'category_id'}"/>
+                    <filter name="group_brand" string="Marca" context="{'group_by':'brand_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ACCIÓN Y MENÚ -->
+    <record id="action_fsm_equipment" model="ir.actions.act_window">
+        <field name="name">Equipos</field>
+        <field name="res_model">fsm.equipment</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <menuitem id="menu_fsm_equipment" parent="menu_fsm_root"
+              action="action_fsm_equipment" sequence="20" name="Equipos"/>
+</odoo>

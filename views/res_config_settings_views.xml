@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_res_config_settings_inherit_fsm" model="ir.ui.view">
+        <field name="name">res.config.settings.inherit.fsm</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="base.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//div[@id='technical_settings']" position="before">
+                <div class="col-12 col-lg-6 o_setting_box" id="fsm_settings">
+                    <div class="o_setting_left">
+                        <field name="fsm_auto_assign_enabled"/>
+                    </div>
+                    <div class="o_setting_right">
+                        <label for="fsm_auto_assign_enabled"/>
+                        <span class="fa fa-lg fa-truck" title="FSM" groups="base.group_no_one"/>
+                        <div class="text-muted">
+                            Activación de auto-asignación de técnicos (cron cada hora).
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6 o_setting_box" id="whatsapp_settings">
+                    <div class="o_setting_left">
+                    </div>
+                    <div class="o_setting_right">
+                        <label for="whatsapp_api_url"/>
+                        <div>
+                            <field name="whatsapp_api_url" placeholder="https://api.twilio.com/..."/>
+                            <field name="whatsapp_api_token" password="1"/>
+                        </div>
+                    </div>
+                </div>
+            </xpath>
+        </field>
+    </record>
+</odoo>

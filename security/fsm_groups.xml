@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="module_category_technical_service" model="ir.module.category">
+        <field name="name">Servicio Técnico</field>
+        <field name="description">Gestión de órdenes de servicio en campo</field>
+        <field name="sequence">20</field>
+    </record>
+
+    <record id="group_fsm_technician" model="res.groups">
+        <field name="name">Técnico de Campo</field>
+        <field name="category_id" ref="module_category_technical_service"/>
+    </record>
+
+    <record id="group_fsm_callcenter" model="res.groups">
+        <field name="name">Agente Call Center</field>
+        <field name="category_id" ref="module_category_technical_service"/>
+        <field name="implied_ids" eval="[(4, ref('group_fsm_technician'))]"/>
+    </record>
+
+    <record id="group_fsm_supervisor" model="res.groups">
+        <field name="name">Supervisor Técnico</field>
+        <field name="category_id" ref="module_category_technical_service"/>
+        <field name="implied_ids" eval="[(4, ref('group_fsm_callcenter'))]"/>
+    </record>
+
+    <record id="group_fsm_accounting" model="res.groups">
+        <field name="name">Contabilidad FSM</field>
+        <field name="category_id" ref="module_category_technical_service"/>
+    </record>
+
+    <record id="group_fsm_admin" model="res.groups">
+        <field name="name">Administrador FSM</field>
+        <field name="category_id" ref="module_category_technical_service"/>
+        <field name="implied_ids" eval="[(4, ref('group_fsm_supervisor'))]"/>
+    </record>
+
+</odoo>

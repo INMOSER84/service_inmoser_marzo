@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Vista de creación rápida de órdenes.
+        Diseñada para Call Center: campos grandes y flujo en una sola pantalla.
+    -->
+    <record id="view_fsm_order_quick_create_form" model="ir.ui.view">
+        <field name="name">fsm.order.quick.create.form</field>
+        <field name="model">fsm.order</field>
+        <field name="arch" type="xml">
+            <form string="Nueva Orden Rápida">
+                <sheet>
+                    <div class="alert alert-info" role="alert">
+                        <strong>📞 Creación Rápida de Orden</strong> —
+                        Complete los datos básicos. Podrá agregar detalles adicionales después.
+                    </div>
+                    <group string="Datos del Cliente y Equipo">
+                        <field name="partner_id" class="fs-5"
+                               placeholder="Buscar cliente..." required="1"/>
+                        <field name="equipment_id" class="fs-5"
+                               domain="[('partner_id', '=', partner_id)]"
+                               placeholder="Seleccionar equipo del cliente..." required="1"/>
+                        <field name="service_type"/>
+                        <field name="priority" widget="priority"/>
+                    </group>
+                    <group string="Falla Reportada">
+                        <field name="reported_fault" nolabel="1"
+                               class="fs-5 p-3"
+                               placeholder="Describe detalladamente la falla reportada por el cliente..."
+                               required="1"/>
+                    </group>
+                    <group string="Preferencia de Visita (Opcional)">
+                        <field name="preferred_date"/>
+                        <field name="service_slot"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_confirm" string="✅ Crear y Confirmar Orden"
+                            type="object" class="btn-primary btn-lg"/>
+                    <button string="Cancelar" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_fsm_order_quick_create" model="ir.actions.act_window">
+        <field name="name">Nueva Orden Rápida</field>
+        <field name="res_model">fsm.order</field>
+        <field name="view_mode">form</field>
+        <field name="view_id" ref="view_fsm_order_quick_create_form"/>
+        <field name="target">new</field>
+        <field name="context">{'default_state': 'draft'}</field>
+    </record>
+</odoo>

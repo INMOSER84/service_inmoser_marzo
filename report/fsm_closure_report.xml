@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_fsm_closure" model="ir.actions.report">
+        <field name="name">Acta de Cierre / Conformidad</field>
+        <field name="model">fsm.order</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">technical_service_management_ultimate.fsm_closure_template</field>
+        <field name="report_file">technical_service_management_ultimate.fsm_closure_template</field>
+        <field name="binding_model_id" ref="model_fsm_order"/>
+        <field name="binding_type">report</field>
+    </record>
+
+    <template id="fsm_closure_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page">
+                        <h2>Acta de Cierre: <t t-esc="o.name"/></h2>
+                        <div class="mt-4">
+                            <h4>Trabajo Realizado</h4>
+                            <p><t t-esc="o.solution"/></p>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-6">
+                                <h4>Firmas</h4>
+                                <t t-if="o.signature_auth">
+                                    <p><strong>Autorización:</strong></p>
+                                    <img t-att-src="'data:image/png;base64,' + o.signature_auth.decode()" style="max-width:150px;"/>
+                                    <p class="small">Hash: <t t-esc="o.signature_auth_hash"/></p>
+                                </t>
+                            </div>
+                            <div class="col-6">
+                                <t t-if="o.signature_conformity">
+                                    <p><strong>Conformidad:</strong></p>
+                                    <img t-att-src="'data:image/png;base64,' + o.signature_conformity.decode()" style="max-width:150px;"/>
+                                    <p class="small">Hash: <t t-esc="o.signature_conformity_hash"/></p>
+                                </t>
+                            </div>
+                        </div>
+                        <div class="mt-4">
+                            <h4>Historial de Estados</h4>
+                            <table class="table table-sm">
+                                <thead>
+                                    <tr>
+                                        <th>Fecha</th>
+                                        <th>De</th>
+                                        <th>A</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <t t-foreach="o.tracking_ids" t-as="t">
+                                        <tr>
+                                            <td><t t-esc="t.create_date"/></td>
+                                            <td><t t-esc="t.old_state"/></td>
+                                            <td><t t-esc="t.new_state"/></td>
+                                        </tr>
+                                    </t>
+                                </tbody>
+                            </table>
+                        </div>
+                        <t t-if="o.state == 'cancelled'">
+                            <div class="alert alert-danger mt-4">
+                                <h4>Cancelado</h4>
+                                <p><strong>Motivo:</strong> <t t-esc="o.cancellation_reason"/></p>
+                                <p><strong>Por:</strong> <t t-esc="o.cancelled_by.name"/></p>
+                            </div>
+                        </t>
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>

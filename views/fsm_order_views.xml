@@ -1,0 +1,367 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <!-- ═══════════════════ ACTION WINDOW ══════════════════ -->
+    <record id="action_fsm_order" model="ir.actions.act_window">
+        <field name="name">Órdenes de Servicio</field>
+        <field name="res_model">fsm.order</field>
+        <field name="view_mode">kanban,list,form,calendar,pivot,graph,activity</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Crea tu primera orden de servicio
+            </p>
+        </field>
+    </record>
+
+    <!-- ═══════════════════ TREE ══════════════════ -->
+    <record id="view_fsm_order_tree" model="ir.ui.view">
+        <field name="name">fsm.order.tree</field>
+        <field name="model">fsm.order</field>
+        <field name="arch" type="xml">
+            <list decoration-danger="sla_breached == True"
+                  decoration-muted="state == 'cancelled'"
+                  decoration-success="state == 'done'"
+                  decoration-info="state == 'in_progress'">
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="technician_id" widget="many2one_avatar_user"/>
+                <field name="priority" widget="priority" optional="show"/>
+                <field name="service_type" optional="hide"/>
+                <field name="scheduled_date"/>
+                <field name="state" widget="badge"
+                       decoration-success="state == 'done'"
+                       decoration-info="state == 'in_progress'"
+                       decoration-warning="state == 'waiting_parts'"
+                       decoration-danger="state == 'cancelled'"/>
+                <field name="sla_breached" invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <!-- ═══════════════════ KANBAN ══════════════════ -->
+    <record id="view_fsm_order_kanban" model="ir.ui.view">
+        <field name="name">fsm.order.kanban</field>
+        <field name="model">fsm.order</field>
+        <field name="arch" type="xml">
+            <kanban default_group_by="state" quick_create="false">
+                <field name="state"/>
+                <field name="priority"/>
+                <field name="sla_breached"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_global_click">
+                            <div class="o_kanban_record_top">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title"><field name="name"/></strong>
+                                </div>
+                                <field name="priority" widget="priority"/>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <div><field name="partner_id"/></div>
+                                <div class="text-muted"><field name="equipment_id"/></div>
+                            </div>
+                            <div class="o_kanban_record_bottom mt-2">
+                                <div class="oe_kanban_bottom_left">
+                                    <field name="scheduled_date" widget="remaining_days"/>
+                                    <t t-if="record.sla_breached.raw_value">
+                                        <span class="badge badge-danger ml-2">SLA</span>
+                                    </t>
+                                </div>
+                                <div class="oe_kanban_bottom_right">
+                                    <field name="technician_id" widget="many2one_avatar_user"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <!-- ═══════════════════ SEARCH ══════════════════ -->
+    <record id="view_fsm_order_search" model="ir.ui.view">
+        <field name="name">fsm.order.search</field>
+        <field name="model">fsm.order</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="partner_id"/>
+                <field name="technician_id"/>
+                <field name="equipment_id"/>
+                
+                <filter name="my_orders" string="Mis Órdenes" domain="[('technician_id.user_id', '=', uid)]"/>
+                <separator/>
+                <filter name="draft" string="Borrador" domain="[('state', '=', 'draft')]"/>
+                <filter name="assigned" string="Asignado" domain="[('state', '=', 'assigned')]"/>
+                <filter name="in_progress" string="En Progreso" domain="[('state', '=', 'in_progress')]"/>
+                <filter name="done" string="Terminado" domain="[('state', '=', 'done')]"/>
+                <separator/>
+                <filter name="sla_breached" string="SLA Vencido" domain="[('sla_breached', '=', True)]"/>
+                <filter name="urgent" string="Urgente/Crítico" domain="[('priority', 'in', ('1','2'))]"/>
+                
+                <group expand="0" string="Agrupar por">
+                    <filter name="group_state" string="Estado" context="{'group_by': 'state'}"/>
+                    <filter name="group_technician" string="Técnico" context="{'group_by': 'technician_id'}"/>
+                    <filter name="group_partner" string="Cliente" context="{'group_by': 'partner_id'}"/>
+                    <filter name="group_date" string="Fecha Programada" context="{'group_by': 'scheduled_date:day'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <!-- ═══════════════════ FORMULARIO ══════════════════ -->
+    <record id="view_fsm_order_form" model="ir.ui.view">
+        <field name="name">fsm.order.form</field>
+        <field name="model">fsm.order</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <!-- Flujo principal -->
+                    <button name="action_confirm" string="Confirmar Orden"
+                            type="object" class="btn-primary"
+                            invisible="state != 'draft'"/>
+                    <button name="action_assign" string="Asignar Técnico"
+                            type="object" class="btn-primary"
+                            invisible="state != 'pending_assignment'"/>
+                    <button name="action_start_transit" string="Iniciar Tránsito"
+                            type="object" class="btn-primary"
+                            invisible="state != 'assigned'"/>
+                    <button name="action_arrive" string="¡Llegué al Sitio!"
+                            type="object" class="btn-primary"
+                            invisible="state != 'in_transit'"/>
+                    <button name="action_start_diagnosis" string="Iniciar Diagnóstico"
+                            type="object" class="btn-primary"
+                            invisible="state != 'arrived'"/>
+                    <button name="action_request_auth" string="Solicitar Autorización"
+                            type="object" class="btn-primary"
+                            invisible="state != 'diagnosing'"/>
+                    <button name="action_request_parts" string="Solicitar Refacciones"
+                            type="object"
+                            invisible="state != 'diagnosing'"/>
+                    <button name="action_parts_received" string="Partes Recibidas"
+                            type="object" class="btn-primary"
+                            invisible="state != 'waiting_parts'"/>
+                    <button name="action_start_work" string="Iniciar Reparación"
+                            type="object" class="btn-primary"
+                            invisible="state != 'authorized'"/>
+                    <button name="action_complete_service" string="Finalizar Servicio"
+                            type="object" class="btn-primary"
+                            invisible="state != 'in_progress'"/>
+
+                    <!-- Geolocalización -->
+                    <button name="action_open_maps" string="📍 Ver Ubicación"
+                            type="object"
+                            invisible="state not in ('assigned','in_transit','arrived')"/>
+                    <button name="action_start_navigation" string="🧭 Iniciar Navegación"
+                            type="object"
+                            invisible="state != 'in_transit'"/>
+                    <button name="action_open_day_route" string="🗺️ Ruta del Día"
+                            type="object"
+                            groups="technical_service_management_ultimate.group_fsm_supervisor"
+                            invisible="state not in ('assigned','in_transit')"/>
+
+                    <!-- Impresión -->
+                    <button name="action_print_order" string="🖨️ Imprimir"
+                            type="object"
+                            invisible="state == 'draft'"/>
+
+                    <!-- Modificación auditada -->
+                    <button name="action_open_field_change_wizard"
+                            string="✏️ Solicitar Modificación"
+                            type="object"
+                            invisible="state in ('draft','pending_assignment','cancelled')"/>
+
+                    <!-- Acciones de gestión -->
+                    <button name="action_open_reschedule_wizard" string="🔄 Reagendar"
+                            type="object"
+                            groups="technical_service_management_ultimate.group_fsm_supervisor"
+                            invisible="state in ('done','invoiced','paid','cancelled')"/>
+                    <button name="action_open_cancel_wizard" string="🚫 Cancelar"
+                            type="object" class="btn-danger"
+                            groups="technical_service_management_ultimate.group_fsm_supervisor"
+                            invisible="state in ('done','invoiced','paid','cancelled')"/>
+
+                    <field name="state" widget="statusbar"
+                           statusbar_visible="draft,assigned,in_progress,waiting_conformity,done,paid"/>
+                </header>
+
+                <sheet>
+                    <!-- Alertas -->
+                    <div class="alert alert-danger" role="alert"
+                         invisible="not sla_breached or state in ('done','cancelled','paid')">
+                        <strong>⚠️ SLA Incumplido:</strong> Esta orden superó su fecha límite de atención.
+                    </div>
+                    <div class="alert alert-warning" role="alert"
+                         invisible="not in_administrative_review">
+                        <strong>🔎 En Revisión Administrativa:</strong>
+                        Esta orden acumuló 3 o más visitas fallidas y requiere atención gerencial.
+                    </div>
+
+                    <!-- Botones inteligentes -->
+                    <div class="oe_button_box" name="button_box">
+                        <button type="object" name="action_view_evidences"
+                                class="oe_stat_button" icon="fa-camera"
+                                invisible="not evidence_ids">
+                            <field name="evidence_ids" widget="statinfo" string="Evidencias"/>
+                        </button>
+                    </div>
+
+                    <div class="oe_title">
+                        <h1>
+                            <field name="name" readonly="1"/>
+                        </h1>
+                        <field name="priority" widget="priority"/>
+                        <field name="access_token" invisible="1" groups="base.group_system"/>
+                    </div>
+
+                    <group>
+                        <group string="Datos del Servicio">
+                            <field name="partner_id"/>
+                            <field name="equipment_id"
+                                   domain="[('partner_id', '=', partner_id)]"/>
+                            <field name="service_type"/>
+                            <field name="contract_id"
+                                   domain="[('partner_id', '=', partner_id)]"/>
+                        </group>
+                        <group string="Asignación">
+                            <field name="technician_id"/>
+                            <field name="service_team_id"/>
+                            <field name="scheduled_date"/>
+                            <field name="service_slot"/>
+                            <field name="preferred_date"/>
+                        </group>
+                    </group>
+
+                    <notebook>
+                        <!-- TAB 1: Diagnóstico y Solución -->
+                        <page string="Diagnóstico" name="diagnosis">
+                            <group>
+                                <field name="reported_fault" placeholder="Describe la falla reportada por el cliente..."/>
+                            </group>
+                            <group>
+                                <group string="Diagnóstico Técnico">
+                                    <field name="diagnosis" placeholder="Diagnóstico del técnico..." nolabel="1"/>
+                                    <field name="parts_needed" placeholder="Refacciones necesarias..."/>
+                                </group>
+                                <group string="Solución Aplicada">
+                                    <field name="solution" placeholder="Solución aplicada..." nolabel="1"/>
+                                    <field name="parts_replaced" placeholder="Partes reemplazadas..."/>
+                                </group>
+                            </group>
+                            <group string="Notas">
+                                <field name="internal_notes" placeholder="Notas internas (no visibles al cliente)..."/>
+                                <field name="notes" placeholder="Observaciones generales..."/>
+                            </group>
+                        </page>
+
+                        <!-- TAB 2: Costos -->
+                        <page string="Costos" name="billing">
+                            <group>
+                                <group string="Desglose">
+                                    <field name="labor_cost"/>
+                                    <field name="parts_cost"/>
+                                    <field name="discount_percentage"/>
+                                    <field name="tax_ids" widget="many2many_tags"/>
+                                    <field name="currency_id" invisible="1"/>
+                                </group>
+                                <group string="Totales">
+                                    <field name="amount_untaxed"/>
+                                    <field name="amount_tax"/>
+                                    <field name="amount_total"/>
+                                </group>
+                            </group>
+                        </page>
+
+                        <!-- TAB 3: Firmas -->
+                        <page string="Firmas" name="signatures">
+                            <group string="Autorización del Cliente">
+                                <field name="signature_auth" widget="image" readonly="1"/>
+                                <field name="signature_auth_date" readonly="1"/>
+                                <field name="signature_auth_by" readonly="1"/>
+                            </group>
+                            <group string="Conformidad del Cliente">
+                                <field name="signature_conformity" widget="image" readonly="1"/>
+                                <field name="signature_conformity_date" readonly="1"/>
+                                <field name="signature_conformity_by" readonly="1"/>
+                            </group>
+                            <group string="Calificación del Servicio"
+                                   invisible="state not in ('done','invoiced','paid')">
+                                <field name="satisfaction_rating"/>
+                                <field name="feedback_comments"/>
+                            </group>
+                        </page>
+
+                        <!-- TAB 4: Evidencias -->
+                        <page string="Evidencias" name="evidence">
+                            <field name="evidence_ids">
+                                <list>
+                                    <field name="stage" widget="badge"/>
+                                    <field name="image" widget="image" options="{'size': [64,64]}"/>
+                                    <field name="comment"/>
+                                    <field name="user_id"/>
+                                    <field name="create_date"/>
+                                </list>
+                            </field>
+                        </page>
+
+                        <!-- TAB 5: Historial de Estados -->
+                        <page string="Seguimiento" name="tracking">
+                            <field name="tracking_ids" readonly="1">
+                                <list>
+                                    <field name="create_date"/>
+                                    <field name="old_state"/>
+                                    <field name="new_state"/>
+                                    <field name="changed_by"/>
+                                    <!-- field name="user_id"/ -->
+                                    <!-- field name="notes"/ -->
+                                </list>
+                            </field>
+                            <separator string="Modificaciones de Campos"/>
+                            <field name="field_change_ids" readonly="1">
+                                <list>
+                                    <field name="create_date"/>
+                                    <field name="field_label"/>
+                                    <field name="old_value"/>
+                                    <field name="new_value"/>
+                                    <field name="state_at_change"/>
+                                    <field name="requested_by"/>
+                                    <field name="approved_by"/>
+                                    <field name="status" widget="badge"
+                                        decoration-success="status == 'approved'"
+                                        decoration-warning="status == 'pending'"
+                                        decoration-danger="status == 'rejected'"/>
+                                </list>
+                            </field>
+                        </page>
+
+                    </notebook>
+                </sheet>
+                
+                <!-- Chatter -->
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <!-- ═══════════════════ MENÚ ══════════════════ -->
+    <menuitem id="menu_fsm_root"
+              name="Servicio Técnico"
+              web_icon="technical_service_management_ultimate,static/description/icon.png"
+              sequence="10"/>
+
+    <menuitem id="menu_fsm_order_root"
+              name="Órdenes"
+              parent="menu_fsm_root"
+              sequence="10"/>
+
+    <menuitem id="menu_fsm_order"
+              name="Todas las Órdenes"
+              parent="menu_fsm_order_root"
+              action="action_fsm_order"
+              sequence="10"/>
+
+</odoo>

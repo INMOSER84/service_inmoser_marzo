@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="technical_service_management_ultimate.ServiceDashboard">
+        <div class="o_fsm_dashboard o_action">
+            <div class="o_fsm_dashboard_header">
+                <h1>Dashboard de Servicio Técnico</h1>
+            </div>
+
+            <t t-if="state.loading">
+                <div class="o_loading_indicator">
+                    <span class="fa fa-spinner fa-spin"/> Cargando...
+                </div>
+            </t>
+
+            <t t-else="">
+                <!-- KPIs -->
+                <div class="o_fsm_kpi_row">
+                    <t t-foreach="Object.entries(state.kpis)" t-as="kpi" t-key="kpi[0]">
+                        <div class="o_fsm_kpi_card">
+                            <span class="o_fsm_kpi_count" t-esc="kpi[1]"/>
+                            <span class="o_fsm_kpi_label" t-esc="kpi[0]"/>
+                        </div>
+                    </t>
+                </div>
+
+                <!-- Mapa Leaflet -->
+                <div id="fsm_technician_map" class="o_fsm_map"/>
+            </t>
+        </div>
+    </t>
+</templates>

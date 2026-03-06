@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!--
+        Página pública del equipo (acceso por QR).
+        NO muestra datos privados del cliente.
+        Solo información técnica del equipo.
+    -->
+    <template id="public_equipment_landing" name="Landing Pública del Equipo">
+        <t t-call="website.layout">
+            <div class="container py-5">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6 col-md-8">
+                        <div class="card shadow-sm border-0">
+                            <div class="card-header bg-primary text-white text-center py-4">
+                                <h2 class="mb-0">
+                                    <i class="fa fa-wrench mr-2"/> Servicio Técnico
+                                </h2>
+                            </div>
+                            <div class="card-body p-4">
+                                <h3 class="text-center mb-4"><t t-esc="equipment.name"/></h3>
+
+                                <table class="table table-borderless">
+                                    <tbody>
+                                        <tr t-if="equipment.internal_id">
+                                            <td><strong>ID Interno:</strong></td>
+                                            <td><t t-esc="equipment.internal_id"/></td>
+                                        </tr>
+                                        <tr t-if="equipment.category_id">
+                                            <td><strong>Categoría:</strong></td>
+                                            <td><t t-esc="equipment.category_id.name"/></td>
+                                        </tr>
+                                        <tr t-if="equipment.brand_id">
+                                            <td><strong>Marca:</strong></td>
+                                            <td><t t-esc="equipment.brand_id.name"/></td>
+                                        </tr>
+                                        <tr t-if="equipment.model">
+                                            <td><strong>Modelo:</strong></td>
+                                            <td><t t-esc="equipment.model"/></td>
+                                        </tr>
+                                        <tr t-if="equipment.serial_number">
+                                            <td><strong>No. de Serie:</strong></td>
+                                            <td><t t-esc="equipment.serial_number"/></td>
+                                        </tr>
+                                        <tr>
+                                            <td><strong>Garantía:</strong></td>
+                                            <td>
+                                                <t t-if="equipment.warranty_active">
+                                                    <span class="badge badge-success">✓ Vigente</span>
+                                                </t>
+                                                <t t-else="">
+                                                    <span class="badge badge-secondary">Vencida</span>
+                                                </t>
+                                            </td>
+                                        </tr>
+                                        <tr t-if="equipment.last_service_date">
+                                            <td><strong>Último Servicio:</strong></td>
+                                            <td><t t-esc="equipment.last_service_date"/></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+
+                                <t t-if="equipment.location_notes">
+                                    <div class="alert alert-light border mt-3">
+                                        <strong>Ubicación:</strong>
+                                        <t t-esc="equipment.location_notes"/>
+                                    </div>
+                                </t>
+
+                                <div class="text-center mt-4">
+                                    <form t-attf-action="/my/order/new_request" method="POST">
+                                        <input type="hidden" name="csrf_token"
+                                               t-att-value="request.csrf_token()"/>
+                                        <input type="hidden" name="equipment_id"
+                                               t-att-value="equipment.id"/>
+                                        <input type="hidden" name="access_token"
+                                               t-att-value="equipment.access_token"/>
+                                        <div class="form-group">
+                                            <label><strong>Describe la falla o solicitud:</strong></label>
+                                            <textarea name="description" class="form-control"
+                                                      rows="4" required="required"
+                                                      placeholder="Ej: El aparato no enciende, hace ruido extraño..."/>
+                                        </div>
+                                        <button type="submit" class="btn btn-primary btn-lg btn-block">
+                                            <i class="fa fa-paper-plane mr-2"/>
+                                            Solicitar Servicio Técnico
+                                        </button>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="card-footer text-center text-muted small py-3">
+                                Servicio técnico profesional — Escaneaste el código QR de este equipo
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>

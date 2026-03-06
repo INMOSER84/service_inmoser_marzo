@@ -1,0 +1,38 @@
+.fsm_timeline {
+    border-bottom: 1px solid #dee2e6;
+    margin-bottom: 2rem;
+    
+    .nav-item {
+        position: relative;
+        &:not(:last-child):after {
+            content: "";
+            position: absolute;
+            top: 50%;
+            right: -10%;
+            width: 20%;
+            height: 2px;
+            background: #dee2e6;
+            z-index: 0;
+        }
+    }
+    
+    .nav-link {
+        border-radius: 50px;
+        position: relative;
+        z-index: 1;
+        font-weight: bold;
+        &.active {
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+    }
+}
+
+.o_portal_signature_form {
+    canvas {
+        cursor: crosshair;
+        width: 100%;
+        max-width: 300px;
+        height: 150px;
+        touch-action: none;
+    }
+}

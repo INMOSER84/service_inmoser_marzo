@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="cron_fsm_check_sla" model="ir.cron">
+            <field name="name">FSM: Verificar SLA de Órdenes</field>
+            <field name="model_id" ref="model_fsm_order"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_check_sla()</field>
+            <field name="interval_number">30</field>
+            <field name="interval_type">minutes</field>
+            <field name="active">True</field>
+            <field name="numbercall">-1</field>
+        </record>
+
+        <record id="cron_fsm_auto_assign" model="ir.cron">
+            <field name="name">FSM: Auto Asignación de Técnicos</field>
+            <field name="model_id" ref="model_fsm_order"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_auto_assign_technicians()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">hours</field>
+            <field name="active">True</field>
+            <field name="numbercall">-1</field>
+        </record>
+
+        <record id="cron_fsm_contract_renewals" model="ir.cron">
+            <field name="name">FSM: Verificar Renovaciones de Contratos</field>
+            <field name="model_id" ref="model_fsm_contract"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_check_renewals()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+            <field name="numbercall">-1</field>
+        </record>
+
+        <record id="cron_fsm_smart_reminders" model="ir.cron">
+            <field name="name">FSM: Recordatorios Inteligentes de Servicio</field>
+            <field name="model_id" ref="model_fsm_order"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_smart_reminders()</field>
+            <field name="interval_number">6</field>
+            <field name="interval_type">hours</field>
+            <field name="active">True</field>
+            <field name="numbercall">-1</field>
+        </record>
+
+        <record id="cron_fsm_clean_tokens" model="ir.cron">
+            <field name="name">FSM: Limpiar Tokens de Portal Expirados</field>
+            <field name="model_id" ref="model_fsm_order"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_clean_expired_tokens()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+            <field name="numbercall">-1</field>
+        </record>
+
+        <record id="cron_fsm_reset_gps" model="ir.cron">
+            <field name="name">FSM: Limpiar GPS Inactivo de Técnicos</field>
+            <field name="model_id" ref="model_fsm_technician"/>
+            <field name="state">code</field>
+            <field name="code">model._cron_reset_inactive_gps()</field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="active">True</field>
+            <field name="numbercall">-1</field>
+        </record>
+    </data>
+</odoo>
