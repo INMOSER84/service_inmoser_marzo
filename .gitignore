@@ -1,4 +1,4 @@
-# Archivos de desarrollo y temporales
+# Archivos temporales y de desarrollo
 *.pyc
 *.pyo
 *.bak
@@ -6,7 +6,7 @@
 *~
 *.log
 
-# Archivos específicos que no deben ir al repo
+# Archivos específicos generados por scripts
 codigo_completo_odoo.txt
 codigo_total.sh
 audit_modules.tar.gz
@@ -16,5 +16,7 @@ __pycache__/
 *.py[cod]
 .env
 .venv
-env/
-venv/
+
+# IDEs
+.idea/
+.vscode/
